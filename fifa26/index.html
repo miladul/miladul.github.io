@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 • Countdown (Bangladesh Time)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        :root {
+            --bg: #0a0a0c;
+            --accent: #00c853;
+            --gold: #f5c518;
+            --text: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0c 0%, #1a1a20 100%);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container { text-align: center; max-width: 1100px; margin: 0 auto; padding: 30px 15px 20px; }
+        .header { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px; flex-wrap: wrap; }
+        .trophy { font-size: 3.8rem; filter: drop-shadow(0 0 25px var(--gold)); }
+
+        h1 {
+            font-family: 'Playfair Display', sans-serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle { font-size: 1.2rem; color: #aaa; margin-bottom: 8px; }
+        .timezone { font-size: 1rem; color: var(--accent); font-weight: 500; }
+
+        .countdown { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 40px 0; }
+
+        .time-block {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 18px 22px;
+            min-width: 130px;
+            transition: all 0.3s ease;
+        }
+        .time-block:hover { transform: translateY(-6px); border-color: var(--accent); }
+
+        .number { font-size: 2.8rem; font-weight: 700; }
+        .label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #aaa; margin-top: 6px; }
+
+        .filters {
+            width: 100%; max-width: 1100px; margin: 0 auto 20px;
+            padding: 15px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+            background: rgba(0,0,0,0.4); border-radius: 12px;
+        }
+
+        .filter-group label { font-size: 0.85rem; color: #bbb; margin-bottom: 5px; }
+
+        select {
+            padding: 12px 16px;
+            background: #1f1f2b;
+            color: #ffffff;
+            border: 1px solid #555;
+            border-radius: 10px;
+            min-width: 200px;
+            font-size: 1rem;
+        }
+
+        select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,200,83,0.2); }
+
+        .matches-section { width: 100%; max-width: 1100px; margin: 0 auto; padding: 20px 15px; background: rgba(0,0,0,0.35); }
+        .section-title { text-align: center; font-size: 1.7rem; margin-bottom: 20px; color: var(--gold); }
+
+        .carousel { position: relative; overflow: hidden; }
+        .carousel-track { display: flex; transition: transform 0.5s ease; gap: 15px; padding-bottom: 10px; }
+
+        .match-card {
+            background: rgba(255,255,255,0.07);
+            border-radius: 16px;
+            padding: 18px;
+            min-width: 300px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .match-card:hover { transform: translateY(-8px); border-color: var(--accent); }
+
+        .flag { width: 75px; height: 50px; object-fit: cover; border-radius: 6px; border: 2px solid rgba(255,255,255,0.25); }
+        .team-name { font-weight: 600; margin-top: 8px; font-size: 1.05rem; }
+
+        .carousel-buttons { text-align: center; margin-top: 20px; }
+
+        .btn {
+            background: rgba(255,255,255,0.12);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            margin: 0 6px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .btn:hover { background: var(--accent); }
+
+        .footer { margin: 40px 0 20px; font-size: 1rem; color: #666; text-align: center; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .match-card { min-width: 280px; }
+            select { min-width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="trophy">🏆</div>
+            <h1>WORLD CUP 26</h1>
+        </div>
+        <div class="subtitle">FIFA WORLD CUP • JUNE 11 – JULY 19, 2026</div>
+        <div class="timezone">All times are in Bangladesh Standard Time (BST - UTC+6)</div>
+        <div class="countdown" id="countdown"></div>
+    </div>
+
+    <div class="matches-section">
+        <h2 class="section-title">📅 Official Matches</h2>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Filter by Date</label>
+                <select id="dateFilter" onchange="filterMatches()">
+                    <option value="">All Dates</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Filter by Team</label>
+                <select id="teamFilter" onchange="filterMatches()">
+                    <option value="">All Teams</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="loading" style="text-align:center; padding:40px; color:#00c853;">Loading official matches...</div>
+        
+        <div class="carousel">
+            <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+
+        <div class="carousel-buttons">
+            <button class="btn" onclick="prevSlide()">← Previous</button>
+            <button class="btn" onclick="nextSlide()">Next →</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        NORTH AMERICA 2026 • BANGLADESH STANDARD TIME (UTC+6)
+    </div>
+
+    <script>
+        const JSON_URL = "https://raw.githubusercontent.com/openfootball/worldcup.json/refs/heads/master/2026/worldcup.json";
+        let allMatches = [];
+
+        // Fallback Matches (if fetch fails)
+        const fallbackMatches = [
+            { date: "2026-06-11", time: "13:00 UTC-6", team1: "Mexico", team2: "South Africa", ground: "Estadio Azteca" },
+            { date: "2026-06-13", time: "18:00 UTC-4", team1: "Brazil", team2: "Morocco", ground: "MetLife Stadium" },
+            { date: "2026-06-13", time: "21:00 UTC-4", team1: "Brazil", team2: "Haiti", ground: "Gillette Stadium" },
+            { date: "2026-06-14", time: "19:00 UTC-4", team1: "France", team2: "Senegal", ground: "AT&T Stadium" },
+            { date: "2026-06-15", time: "17:00 UTC-4", team1: "Germany", team2: "Poland", ground: "Hard Rock Stadium" }
+        ];
+
+        // Countdown
+        const openingDhaka = new Date('2026-06-12T03:00:00+06:00');
+        function updateCountdown() { /* same as before */ 
+            const now = new Date();
+            const distance = openingDhaka - now;
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = `<div style="font-size:2.5rem;color:#00c853;">THE WORLD CUP HAS STARTED!</div>`;
+                return;
+            }
+            const days = Math.floor(distance / (1000*60*60*24));
+            const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+            const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+            const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+            document.getElementById('countdown').innerHTML = `
+                <div class="time-block"><div class="number">${days}</div><div class="label">Days</div></div>
+                <div class="time-block"><div class="number">${hours.toString().padStart(2,'0')}</div><div class="label">Hours</div></div>
+                <div class="time-block"><div class="number">${minutes.toString().padStart(2,'0')}</div><div class="label">Minutes</div></div>
+                <div class="time-block"><div class="number">${seconds.toString().padStart(2,'0')}</div><div class="label">Seconds</div></div>
+            `;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function getFlagCode(team) {
+            const map = {"Mexico":"mx","South Africa":"za","Brazil":"br","Morocco":"ma","Haiti":"ht","France":"fr","Senegal":"sn","Germany":"de","Poland":"pl"};
+            return map[team] || team.toLowerCase().slice(0,2);
+        }
+
+        function convertToDhakaTime(dateStr, timeStr) {
+            const timeMatch = timeStr.match(/(\d{2}:\d{2})/);
+            if (!timeMatch) return {time: "00:00", displayDate: dateStr};
+
+            let [hours, minutes] = timeMatch[1].split(':').map(Number);
+            let utcOffset = 0;
+            const offsetMatch = timeStr.match(/UTC([+-]\d+)/);
+            if (offsetMatch) utcOffset = parseInt(offsetMatch[1]);
+
+            let utcHours = hours - utcOffset;
+            let dhakaHours = utcHours + 6;
+            let dayOffset = 0;
+
+            if (dhakaHours >= 24) {
+                dhakaHours -= 24;
+                dayOffset = 1;
+            }
+
+            const bstTime = `${dhakaHours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}`;
+            let displayDate = dateStr;
+            if (dayOffset === 1) {
+                const d = new Date(dateStr);
+                d.setDate(d.getDate() + 1);
+                displayDate = d.toISOString().split('T')[0];
+            }
+            return { time: bstTime, displayDate };
+        }
+
+        async function loadMatches() {
+            let matchesLoaded = false;
+            try {
+                const res = await fetch(JSON_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    allMatches = data.matches || [];
+                    matchesLoaded = true;
+                }
+            } catch (e) {
+                console.log("Using fallback data");
+            }
+
+            if (!matchesLoaded || allMatches.length === 0) {
+                allMatches = fallbackMatches;
+            }
+
+            allMatches.sort((a, b) => new Date(a.date) - new Date(b.date));
+            populateFilters();
+            renderMatches(allMatches);
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        // Rest of functions (populateFilters, filterMatches, renderMatches, carousel) same as before
+        function populateFilters() {
+            const dates = [...new Set(allMatches.map(m => m.date))];
+            const teams = [...new Set(allMatches.flatMap(m => [m.team1, m.team2]))].sort();
+
+            const dateSelect = document.getElementById('dateFilter');
+            dates.forEach(d => dateSelect.add(new Option(d, d)));
+
+            const teamSelect = document.getElementById('teamFilter');
+            teams.forEach(t => teamSelect.add(new Option(t, t)));
+        }
+
+        function filterMatches() {
+            const dateVal = document.getElementById('dateFilter').value;
+            const teamVal = document.getElementById('teamFilter').value;
+
+            let filtered = allMatches;
+            if (dateVal) filtered = filtered.filter(m => m.date === dateVal);
+            if (teamVal) filtered = filtered.filter(m => m.team1 === teamVal || m.team2 === teamVal);
+
+            renderMatches(filtered);
+        }
+
+        function renderMatches(matches) {
+            const track = document.getElementById('carouselTrack');
+            track.innerHTML = matches.map(m => {
+                const { time: bstTime, displayDate } = convertToDhakaTime(m.date, m.time);
+                return `
+                    <div class="match-card">
+                        <div class="match-date">${displayDate} • ${bstTime} <span style="color:var(--accent);">(BST)</span></div>
+                        <div class="teams">
+                            <div class="team">
+                                <img src="https://flagcdn.com/w320/${getFlagCode(m.team1)}.png" class="flag">
+                                <div class="team-name">${m.team1}</div>
+                            </div>
+                            <div class="vs">VS</div>
+                            <div class="team">
+                                <img src="https://flagcdn.com/w320/${getFlagCode(m.team2)}.png" class="flag">
+                                <div class="team-name">${m.team2}</div>
+                            </div>
+                        </div>
+                        <div class="stadium">${m.ground}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        let currentSlide = 0;
+        const cardWidth = 320;
+        function updateCarousel() { document.getElementById('carouselTrack').style.transform = `translateX(-${currentSlide * cardWidth}px)`; }
+        function nextSlide() { 
+            const total = document.querySelectorAll('.match-card').length;
+            if (currentSlide < total - 1) currentSlide++;
+            updateCarousel();
+        }
+        function prevSlide() { 
+            if (currentSlide > 0) currentSlide--;
+            updateCarousel();
+        }
+
+        setInterval(() => {
+            const total = document.querySelectorAll('.match-card').length;
+            if (currentSlide < total - 1) nextSlide();
+            else { currentSlide = 0; updateCarousel(); }
+        }, 5000);
+
+        window.onload = loadMatches;
+    </script>
+</body>
+</html>
